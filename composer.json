@@ -1,0 +1,23 @@
+{
+  "name": "prometiam/risk-api",
+  "description": "Official PHP client for the Prometiam company data and KYB API: company registry search and records, batch lookup, corporate events, insolvency notices, sanctions screening, VAT and LEI lookups, monitoring, filed financial statements. Typed exceptions, retries, credit headers. Includes a Laravel validation rule for company identifiers.",
+  "type": "library",
+  "license": "MIT",
+  "keywords": ["prometiam", "company-data", "company-search", "company-registry", "kyb", "kyc", "aml", "sanctions-screening", "insolvency", "vat-validation", "lei", "api-client", "laravel"],
+  "homepage": "https://www.prometiam.com/risk-api/docs?utm_source=packagist-sdk&utm_medium=package",
+  "authors": [{ "name": "Prometiam", "email": "support@prometiam.com" }],
+  "support": { "email": "support@prometiam.com", "docs": "https://www.prometiam.com/risk-api/docs" },
+  "require": { "php": ">=8.1", "ext-curl": "*", "ext-json": "*" },
+  "suggest": {
+    "prometiam/company-id-validators": "Required by the Laravel rule Prometiam\\RiskApi\\Laravel\\CompanyIdRule (offline company ID validators)",
+    "laravel/framework": "10 or later, for the CompanyIdRule validation rule",
+    "psr/http-client": "To send requests through your own PSR-18 client with Prometiam\\RiskApi\\Transport\\Psr18Transport (also needs psr/http-factory)"
+  },
+  "autoload": {
+    "psr-4": { "Prometiam\\RiskApi\\": "src/" },
+    "files": ["src/Exceptions.php"]
+  },
+  "scripts": { "test": "php tests/run.php" },
+  "config": { "sort-packages": true },
+  "minimum-stability": "stable"
+}
